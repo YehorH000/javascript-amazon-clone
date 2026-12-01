@@ -1,16 +1,16 @@
-# Amazon Clone (SuperSimpleDev JavaScript Course)
+# React + Vite
 
-A shopping website built while following the SuperSimpleDev JavaScript course. This is a course project: I completed all exercises from the basic to the advanced ones, and where possible I implemented them more thoroughly than the course required.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Pages
-- **Home:** product listing with add-to-cart
-- **Checkout:** order summary and delivery options
-- **Orders:** order history
-- **Tracking:** order tracking
+Currently, two official plugins are available:
 
-## Tech
-- Vanilla JavaScript (ES modules), HTML, CSS
-- Unit tests with Jasmine (`jasmine-standalone-7.0.1/`)
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Credits
-Course, design and exercise specifications by SuperSimpleDev. Implementation by me.
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
