@@ -1,0 +1,126 @@
+.not-found-page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 100px 24px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(25, 135, 84, 0.08), transparent 55%),
+        rgb(248, 249, 248);
+}
+
+.not-found-card {
+    width: min(100%, 620px);
+    box-sizing: border-box;
+    padding: 48px 40px;
+    text-align: center;
+    background-color: white;
+    border: 1px solid rgb(231, 234, 231);
+    border-radius: 16px;
+    box-shadow: 0 16px 48px rgba(21, 54, 35, 0.08);
+}
+
+.not-found-code {
+    color: rgb(25, 135, 84);
+    font-size: clamp(100px, 22vw, 168px);
+    font-weight: 700;
+    letter-spacing: -0.09em;
+    line-height: 0.9;
+    margin: 0 18px 22px 0;
+}
+
+.not-found-eyebrow {
+    margin-bottom: 10px;
+    color: rgb(25, 135, 84);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.not-found-title {
+    margin: 0 0 12px;
+    color: rgb(33, 33, 33);
+    font-size: clamp(26px, 5vw, 34px);
+    line-height: 1.2;
+}
+
+.not-found-description {
+    max-width: 430px;
+    margin: 0 auto;
+    color: rgb(99, 105, 101);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.not-found-home-button,
+.not-found-orders-link {
+    min-height: 44px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        transform 150ms ease;
+}
+
+.not-found-home-button {
+    color: white;
+    background-color: rgb(25, 135, 84);
+    border: 1px solid rgb(25, 135, 84);
+}
+
+.not-found-home-button:hover {
+    background-color: rgb(20, 112, 69);
+    border-color: rgb(20, 112, 69);
+    transform: translateY(-1px);
+}
+
+.not-found-orders-link {
+    color: rgb(33, 33, 33);
+    background-color: white;
+    border: 1px solid rgb(205, 211, 206);
+}
+
+.not-found-orders-link:hover {
+    background-color: rgb(247, 249, 247);
+    border-color: rgb(145, 157, 148);
+}
+
+.not-found-home-button:focus-visible,
+.not-found-orders-link:focus-visible {
+    outline: 3px solid rgba(25, 135, 84, 0.35);
+    outline-offset: 3px;
+}
+
+@media (max-width: 500px) {
+    .not-found-page {
+        padding: 88px 16px 28px;
+    }
+
+    .not-found-card {
+        padding: 38px 22px;
+    }
+
+    .not-found-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
