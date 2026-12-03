@@ -5,7 +5,7 @@ import checkmark from '../assets/images/icons/checkmark.png'
 import './HomePage.css'
 
 async function getProducts() {
-    const response = await fetch('http://localhost:3000/api/products/')
+    const response = await fetch('/api/products/')
     if (!response.ok) throw new Error(`Request failed: ${response.status}`)
 
     return response.json()
@@ -21,7 +21,7 @@ export function HomePage() {
             .then((response) => setProducts(response)) // .then(setProducts)
             .catch((error) => setError(error.message))
 
-        axios.get('http://localhost:3000/api/cart-items/').then((response) => {
+        axios.get('/api/cart-items/').then((response) => {
             setCart(response.data)
         })
     }, [])
