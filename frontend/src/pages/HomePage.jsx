@@ -1,9 +1,25 @@
+import { useState, useEffect } from 'react'
 import { Header } from '../components/Header'
-import { products } from '../../starting-code/data/products.js'
 import checkmark from '../assets/images/icons/checkmark.png'
 import './HomePage.css'
 
+async function getProducts() {
+    const response = await fetch('http://localhost:3000/api/products/')
+    if (!response.ok) throw new Error(`Request failed: ${response.status}`)
+
+    return response.json()
+}
+
 export function HomePage() {
+    const [products, setProducts] = useState([])
+    const [error, setError] = useState(null)
+
+    useEffect(() => {
+        getProducts()
+            .then((response) => setProducts(response)) // .then(setProducts)
+            .catch((error) => setError(error.message))
+    }, [])
+
     return (
         <>
             <title>Home</title>
@@ -13,6 +29,9 @@ export function HomePage() {
 
             <div className="home-page">
                 <div className="products-grid">
+                    {error && (
+                        <p role="alert">Can not load the page: {error}</p>
+                    )}
                     {products.map((product) => {
                         return (
                             <div key={product.id} className="product-container">
