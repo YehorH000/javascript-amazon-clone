@@ -5,6 +5,7 @@ export function HomePage() {
     return (
         <>
             <title>Home</title>
+            <link rel="icon" href="home-favicon.png" />
 
             <Header />
 

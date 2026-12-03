@@ -12,7 +12,7 @@ export function TrackingPage() {
                 <div className="order-tracking">
                     <a
                         className="back-to-orders-link link-primary"
-                        href="orders"
+                        href="/orders"
                     >
                         View all orders
                     </a>
