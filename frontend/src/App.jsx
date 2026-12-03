@@ -25,7 +25,7 @@ function App() {
             .then((response) => setProducts(response)) // .then(setProducts)
             .catch((error) => setError(error.message))
 
-        axios.get('/api/cart-items/').then((response) => {
+        axios.get('/api/cart-items?expand=product').then((response) => {
             setCart(response.data)
         })
     }, [])
@@ -38,7 +38,10 @@ function App() {
                 }
                 index
             />
-            <Route element={<CheckoutPage cart={cart} />} path="checkout" />
+            <Route
+                element={<CheckoutPage cart={cart} products={products} />}
+                path="checkout"
+            />
             <Route element={<OrdersPage />} path="orders" />
             <Route element={<TrackingPage />} path="tracking" />
             <Route element={<NotFoundPage />} path="*" />

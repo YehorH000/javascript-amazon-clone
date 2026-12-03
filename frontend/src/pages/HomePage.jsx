@@ -1,4 +1,5 @@
 import { Header } from '../components/Header'
+import { formatMoney } from '../utils/money.js'
 import checkmark from '../assets/images/icons/checkmark.png'
 import './HomePage.css'
 
@@ -40,7 +41,7 @@ export function HomePage({ cart, products, error }) {
                                 </div>
 
                                 <div className="product-price">
-                                    ${(product.priceCents / 100).toFixed(2)}
+                                    {formatMoney(product.priceCents)}
                                 </div>
 
                                 <div className="product-quantity-container">
