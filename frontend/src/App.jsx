@@ -25,9 +25,15 @@ function App() {
             .then((response) => setProducts(response)) // .then(setProducts)
             .catch((error) => setError(error.message))
 
-        axios.get('/api/cart-items?expand=product').then((response) => {
+        const getCartItems = async () => {
+            const response = await axios.get('/api/cart-items?expand=product')
             setCart(response.data)
-        })
+        }
+        getCartItems()
+
+        // axios.get('/api/cart-items?expand=product').then((response) => {
+        //     setCart(response.data)
+        // })
     }, [])
 
     return (
