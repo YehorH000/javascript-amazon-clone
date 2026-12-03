@@ -1,3 +1,4 @@
+import axios from 'axios'
 import { useState, useEffect } from 'react'
 import { Header } from '../components/Header'
 import checkmark from '../assets/images/icons/checkmark.png'
@@ -12,12 +13,17 @@ async function getProducts() {
 
 export function HomePage() {
     const [products, setProducts] = useState([])
+    const [cart, setCart] = useState([])
     const [error, setError] = useState(null)
 
     useEffect(() => {
         getProducts()
             .then((response) => setProducts(response)) // .then(setProducts)
             .catch((error) => setError(error.message))
+
+        axios.get('http://localhost:3000/api/cart-items/').then((response) => {
+            setCart(response.data)
+        })
     }, [])
 
     return (
@@ -25,7 +31,7 @@ export function HomePage() {
             <title>Home</title>
             <link rel="icon" href="/home-favicon.png" />
 
-            <Header />
+            <Header cart={cart} />
 
             <div className="home-page">
                 <div className="products-grid">
