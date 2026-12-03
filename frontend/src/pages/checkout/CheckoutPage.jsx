@@ -42,7 +42,7 @@ export function CheckoutPage({ cart }) {
             <title>Checkout</title>
             <link rel="icon" href="/cart-favicon.png" />
 
-            <CheckoutHeader />
+            <CheckoutHeader paymentSummary={paymentSummary} />
 
             <div className="checkout-page">
                 <div className="page-title">Review your order</div>
