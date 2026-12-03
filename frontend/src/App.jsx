@@ -1,3 +1,5 @@
+import axios from 'axios'
+import { useState, useEffect } from 'react'
 import { Routes, Route } from 'react-router'
 import { HomePage } from './pages/HomePage'
 import { CheckoutPage } from './pages/checkout/CheckoutPage'
@@ -6,11 +8,37 @@ import { TrackingPage } from './pages/TrackingPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import './App.css'
 
+async function getProducts() {
+    const response = await fetch('/api/products/')
+    if (!response.ok) throw new Error(`Request failed: ${response.status}`)
+
+    return response.json()
+}
+
 function App() {
+    const [products, setProducts] = useState([])
+    const [cart, setCart] = useState([])
+    const [error, setError] = useState(null)
+
+    useEffect(() => {
+        getProducts()
+            .then((response) => setProducts(response)) // .then(setProducts)
+            .catch((error) => setError(error.message))
+
+        axios.get('/api/cart-items/').then((response) => {
+            setCart(response.data)
+        })
+    }, [])
+
     return (
         <Routes>
-            <Route element={<HomePage />} index />
-            <Route element={<CheckoutPage />} path="checkout" />
+            <Route
+                element={
+                    <HomePage error={error} cart={cart} products={products} />
+                }
+                index
+            />
+            <Route element={<CheckoutPage cart={cart} />} path="checkout" />
             <Route element={<OrdersPage />} path="orders" />
             <Route element={<TrackingPage />} path="tracking" />
             <Route element={<NotFoundPage />} path="*" />

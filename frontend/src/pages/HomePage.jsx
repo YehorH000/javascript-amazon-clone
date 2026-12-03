@@ -1,31 +1,8 @@
-import axios from 'axios'
-import { useState, useEffect } from 'react'
 import { Header } from '../components/Header'
 import checkmark from '../assets/images/icons/checkmark.png'
 import './HomePage.css'
 
-async function getProducts() {
-    const response = await fetch('/api/products/')
-    if (!response.ok) throw new Error(`Request failed: ${response.status}`)
-
-    return response.json()
-}
-
-export function HomePage() {
-    const [products, setProducts] = useState([])
-    const [cart, setCart] = useState([])
-    const [error, setError] = useState(null)
-
-    useEffect(() => {
-        getProducts()
-            .then((response) => setProducts(response)) // .then(setProducts)
-            .catch((error) => setError(error.message))
-
-        axios.get('/api/cart-items/').then((response) => {
-            setCart(response.data)
-        })
-    }, [])
-
+export function HomePage({ cart, products, error }) {
     return (
         <>
             <title>Home</title>
