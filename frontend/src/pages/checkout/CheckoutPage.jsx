@@ -21,6 +21,8 @@ export function CheckoutPage({ cart }) {
         })
     }, [])
 
+    console.log(cart)
+
     return (
         <>
             <title>Checkout</title>
