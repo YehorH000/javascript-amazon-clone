@@ -19,7 +19,7 @@ export function TrackingPage({ cart }) {
     }, [orderId])
 
     if (!order) return null
-    console.log(order)
+    // console.log(order)
 
     const orderProduct = order.products.find(
         (product) => productId === product.productId,
