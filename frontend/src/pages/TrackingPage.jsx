@@ -8,6 +8,9 @@ import './TrackingPage.css'
 export function TrackingPage({ cart }) {
     const { orderId, productId } = useParams()
     const [order, setOrder] = useState(null)
+    let isPreparing
+    let isShipped
+    let isDelivered
 
     useEffect(() => {
         axios.get(`/api/orders/${orderId}?expand=products`).then((response) => {
@@ -17,11 +20,22 @@ export function TrackingPage({ cart }) {
 
     if (!order) return null
     console.log(order)
-    console.log(productId)
 
-    const product = order.products.find(
+    const orderProduct = order.products.find(
         (product) => productId === product.productId,
     )
+
+    const totalDeliveryTimeMs =
+        orderProduct.estimatedDeliveryTimeMs - order.orderTimeMs
+    const timePassendMs = dayjs().valueOf() - order.orderTimeMs
+    const deliveryPercent =
+        (timePassendMs / totalDeliveryTimeMs) * 100 > 100
+            ? 100
+            : (timePassendMs / totalDeliveryTimeMs) * 100
+
+    if (deliveryPercent < 33) isPreparing = true
+    else if (deliveryPercent >= 33 && deliveryPercent < 100) isShipped = true
+    else isDelivered = true
 
     return (
         <>
@@ -40,33 +54,46 @@ export function TrackingPage({ cart }) {
                     </Link>
 
                     <div className="delivery-date">
-                        Arriving on{' '}
-                        {dayjs(product.estimatedDeliveryTimeMs).format(
+                        {deliveryPercent === 100 ? 'Delivered' : 'Arriving'} on
+                        {dayjs(orderProduct.estimatedDeliveryTimeMs).format(
                             'dddd, MMMM D',
                         )}
                     </div>
 
-                    <div className="product-info">{product.product.name}</div>
+                    <div className="product-info">
+                        {orderProduct.product.name}
+                    </div>
 
                     <div className="product-info">
-                        Quantity: {product.quantity}
+                        Quantity: {orderProduct.quantity}
                     </div>
 
                     <img
                         className="product-image"
-                        src={product.product.image}
+                        src={orderProduct.product.image}
                     />
 
                     <div className="progress-labels-container">
-                        <div className="progress-label">Preparing</div>
-                        <div className="progress-label current-status">
+                        <div
+                            className={`progress-label ${isPreparing && 'current-status'}`}
+                        >
+                            Preparing
+                        </div>
+                        <div className={`progress-label ${isShipped}`}>
                             Shipped
                         </div>
-                        <div className="progress-label">Delivered</div>
+                        <div
+                            className={`progress-label ${isDelivered && 'current-status'}`}
+                        >
+                            Delivered
+                        </div>
                     </div>
 
                     <div className="progress-bar-container">
-                        <div className="progress-bar"></div>
+                        <div
+                            className="progress-bar"
+                            style={{ width: `${deliveryPercent}%` }}
+                        ></div>
                     </div>
                 </div>
             </div>
