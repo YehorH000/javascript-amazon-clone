@@ -53,7 +53,7 @@ function App() {
                 element={<TrackingPage cart={cart} />}
                 path="/tracking/:orderId/:productId"
             />
-            <Route element={<NotFoundPage />} path="*" />
+            <Route element={<NotFoundPage cart={cart} />} path="*" />
         </Routes>
     )
 }

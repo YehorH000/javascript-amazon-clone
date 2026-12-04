@@ -2,12 +2,12 @@ import { Header } from '../components/Header'
 import { Link } from 'react-router'
 import './NotFoundPage.css'
 
-export function NotFoundPage() {
+export function NotFoundPage({ cart }) {
     return (
         <>
             <title>Page not found</title>
 
-            <Header />
+            <Header cart={cart} />
 
             <main className="not-found-page">
                 <section className="not-found-card">
@@ -15,9 +15,7 @@ export function NotFoundPage() {
                         404
                     </div>
                     <p className="not-found-eyebrow">Page not found</p>
-                    <h1 className="not-found-title">
-                        We can't find that page
-                    </h1>
+                    <h1 className="not-found-title">We can't find that page</h1>
                     <p className="not-found-description">
                         The page may have moved, or the address might be
                         incorrect. Let’s get you back to shopping.
