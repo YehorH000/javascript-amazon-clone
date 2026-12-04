@@ -20,16 +20,19 @@ function App() {
     const [cart, setCart] = useState([])
     const [error, setError] = useState(null)
 
+    const loadCart = async () => {
+        const response = await axios.get('/api/cart-items?expand=product')
+        setCart(response.data)
+    }
+
     useEffect(() => {
         getProducts()
             .then((response) => setProducts(response)) // .then(setProducts)
             .catch((error) => setError(error.message))
 
-        const getCartItems = async () => {
-            const response = await axios.get('/api/cart-items?expand=product')
-            setCart(response.data)
-        }
-        getCartItems()
+        axios
+            .get('/api/cart-items?expand=product')
+            .then((response) => setCart(response.data))
 
         // axios.get('/api/cart-items?expand=product').then((response) => {
         //     setCart(response.data)
@@ -40,7 +43,12 @@ function App() {
         <Routes>
             <Route
                 element={
-                    <HomePage error={error} cart={cart} products={products} />
+                    <HomePage
+                        error={error}
+                        cart={cart}
+                        products={products}
+                        loadCart={loadCart}
+                    />
                 }
                 index
             />
