@@ -1,6 +1,4 @@
 import { NavLink } from 'react-router'
-import logoWhite from '../assets/images/logo-white.png'
-import logoWhiteMobile from '../assets/images/mobile-logo-white.png'
 import searchIcon from '../assets/images/icons/search-icon.png'
 import cartIcon from '../assets/images/icons/cart-icon.png'
 import './Header.css'
@@ -15,9 +13,8 @@ export function Header({ cart }) {
     return (
         <div className="header">
             <div className="left-section">
-                <NavLink to="/" className="header-link">
-                    <img className="logo" src={logoWhite} />
-                    <img className="mobile-logo" src={logoWhiteMobile} />
+                <NavLink to="/" className="header-link brand-link">
+                    Shop
                 </NavLink>
             </div>
 

@@ -26,13 +26,12 @@
   width: 200px;
 }
 
-.checkout-header .logo {
-  height: 26px;
-  margin-top: 0px;
-}
-
-.checkout-header .mobile-logo {
-  display: none;
+.checkout-header .checkout-brand {
+  color: rgb(8, 79, 45);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-decoration: none;
 }
 
 /* @media is used to create responsive design (making the
@@ -44,13 +43,8 @@
     width: auto;
   }
 
-  .checkout-header .logo {
-    display: none;
-  }
-
-  .checkout-header .mobile-logo {
-    display: inline-block;
-    height: 26px;
+  .checkout-header .checkout-brand {
+    font-size: 22px;
   }
 }
 

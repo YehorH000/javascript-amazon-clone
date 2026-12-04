@@ -1,6 +1,4 @@
 import { Link } from 'react-router'
-import logo from '../../assets/images/logo.png'
-import logoMobile from '../../assets/images/mobile-logo.png'
 import checkoutLockIcon from '../../assets/images/icons/checkout-lock-icon.png'
 import './CheckoutHeader.css'
 
@@ -9,9 +7,8 @@ export function CheckoutHeader({ paymentSummary }) {
         <div className="checkout-header">
             <div className="header-content">
                 <div className="checkout-header-left-section">
-                    <Link to="/">
-                        <img className="logo" src={logo} />
-                        <img className="mobile-logo" src={logoMobile} />
+                    <Link className="checkout-brand" to="/">
+                        Shop
                     </Link>
                 </div>
 
