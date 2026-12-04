@@ -1,9 +1,18 @@
+import axios from 'axios'
 import dayjs from 'dayjs'
 import { Fragment } from 'react'
 import { Link } from 'react-router'
 import buyAgain from '../../assets/images/icons/buy-again.png'
 
-export function OrderDetailsGrid({ order }) {
+export function OrderDetailsGrid({ order, loadCart }) {
+    const addToCart = async (product) => {
+        console.log(product)
+        await axios.post('/api/cart-items', {
+            productId: product.productId,
+            quantity: 1,
+        })
+        await loadCart()
+    }
     return (
         <div className="order-details-grid">
             {order.products.map((product) => {
@@ -28,7 +37,12 @@ export function OrderDetailsGrid({ order }) {
                                 Quantity:
                                 {product.quantity}
                             </div>
-                            <button className="buy-again-button button-primary">
+                            <button
+                                className="buy-again-button button-primary"
+                                onClick={() => {
+                                    addToCart(product)
+                                }}
+                            >
                                 <img
                                     className="buy-again-icon"
                                     src={buyAgain}
