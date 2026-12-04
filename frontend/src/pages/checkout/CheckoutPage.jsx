@@ -24,7 +24,9 @@ export function CheckoutPage({ cart, loadCart }) {
         //     .then((response) => {
         //         setDeliveryOptions(response.data)
         //     })
+    }, [])
 
+    useEffect(() => {
         const fetchPaymentSummary = async () => {
             const response = await axios.get('/api/payment-summary')
             setPaymentSummary(response.data)

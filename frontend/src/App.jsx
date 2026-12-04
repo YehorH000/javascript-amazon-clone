@@ -15,6 +15,14 @@ async function getProducts() {
     return response.json()
 }
 
+// Reset
+// fetch('/api/reset', { method: 'POST' })
+//   .then((response) => {
+//     if (!response.ok) throw new Error(`Reset failed: ${response.status}`)
+//     window.location.reload()
+//   })
+//   .catch(console.error)
+
 function App() {
     const [products, setProducts] = useState([])
     const [cart, setCart] = useState([])
