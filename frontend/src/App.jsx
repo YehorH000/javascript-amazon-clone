@@ -53,7 +53,13 @@ function App() {
                 index
             />
             <Route
-                element={<CheckoutPage cart={cart} products={products} />}
+                element={
+                    <CheckoutPage
+                        cart={cart}
+                        products={products}
+                        loadCart={loadCart}
+                    />
+                }
                 path="/checkout"
             />
             <Route element={<OrdersPage cart={cart} />} path="/orders" />

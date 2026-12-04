@@ -5,7 +5,7 @@ import { OrderSummary } from './OrderSummary'
 import { PaymentSummary } from './PaymentSummary'
 import './CheckoutPage.css'
 
-export function CheckoutPage({ cart }) {
+export function CheckoutPage({ cart, loadCart }) {
     const [deliveryOptions, setDeliveryOptions] = useState([])
     const [paymentSummary, setPaymentSummary] = useState(null)
 
@@ -35,7 +35,7 @@ export function CheckoutPage({ cart }) {
         // axios.get('/api/payment-summary').then((response) => {
         //     setPaymentSummary(response.data)
         // })
-    }, [])
+    }, [cart])
 
     return (
         <>
@@ -51,6 +51,7 @@ export function CheckoutPage({ cart }) {
                     <OrderSummary
                         deliveryOptions={deliveryOptions}
                         cart={cart}
+                        loadCart={loadCart}
                     />
 
                     <PaymentSummary paymentSummary={paymentSummary} />
