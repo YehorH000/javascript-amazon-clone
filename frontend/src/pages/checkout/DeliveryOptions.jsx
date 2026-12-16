@@ -1,6 +1,6 @@
 import axios from 'axios'
 import dayjs from 'dayjs'
-import { formatMoney } from '../../utils/money.js'
+import { formatMoney } from '../../utils/money'
 
 export function DeliveryOptions({ deliveryOptions, cartItem, loadCart }) {
     return (

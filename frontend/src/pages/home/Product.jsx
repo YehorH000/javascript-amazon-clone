@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { useRef, useState, useEffect } from 'react'
-import { formatMoney } from '../../utils/money.js'
+import { formatMoney } from '../../utils/money'
 import checkmark from '../../assets/images/icons/checkmark.png'
 
 export function Product({ product, loadCart }) {

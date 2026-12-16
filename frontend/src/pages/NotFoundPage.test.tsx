@@ -14,7 +14,11 @@ describe('NotFoundPage component', () => {
         expect(
             screen.getByRole('heading', { name: "We can't find that page" }),
         ).toBeInTheDocument()
-        expect(screen.getByRole('link', { name: 'Go to homepage' })).toHaveAttribute('href', '/')
-        expect(screen.getByRole('link', { name: 'View your orders' })).toHaveAttribute('href', '/orders')
+        expect(
+            screen.getByRole('link', { name: 'Go to homepage' }),
+        ).toHaveAttribute('href', '/')
+        expect(
+            screen.getByRole('link', { name: 'View your orders' }),
+        ).toHaveAttribute('href', '/orders')
     })
 })

@@ -1,13 +1,14 @@
 import { Header } from '../components/Header'
 import { Link } from 'react-router'
 import './NotFoundPage.css'
+import type { CartItem } from '../types/Cart'
 
-export function NotFoundPage({ cart }) {
+export function NotFoundPage({ cart }: { cart: CartItem[] }) {
     return (
         <>
             <title>Page not found</title>
 
-            <Header cart={cart} />
+            <Header cart={cart} search="" />
 
             <main className="not-found-page">
                 <section className="not-found-card">

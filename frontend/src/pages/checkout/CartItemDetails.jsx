@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { useEffect, useRef, useState } from 'react'
-import { formatMoney } from '../../utils/money.js'
+import { formatMoney } from '../../utils/money'
 
 export function CartItemDetails({ cartItem, loadCart }) {
     const [isUpdated, setIsUpdated] = useState(false)
