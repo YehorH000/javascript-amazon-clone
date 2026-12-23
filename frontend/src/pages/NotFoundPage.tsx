@@ -1,7 +1,7 @@
 import { Header } from '../components/Header'
 import { Link } from 'react-router'
 import './NotFoundPage.css'
-import type { CartItem } from '../types/Cart'
+import type { CartItem } from '../types/CartItem'
 
 export function NotFoundPage({ cart }: { cart: CartItem[] }) {
     return (
